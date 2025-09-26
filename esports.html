@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eSports Arena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #00f3ff, #ff00ff, #00ff9d, #ff007a);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            color: #fff;
+            overflow-y: auto; /* Enable vertical scrollbar */
+            scrollbar-width: thin; /* Firefox scrollbar */
+            scrollbar-color: #00f3ff #ff00ff; /* Firefox scrollbar colors */
+        }
+
+        /* Custom scrollbar for Webkit browsers */
+        body::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        body::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #00f3ff, #ff00ff);
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.7);
+        }
+
+        body::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ff00ff, #00f3ff);
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #00f3ff, #ff00ff);
+            opacity: 0;
+            animation: celebrate 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes celebrate {
+            0% { opacity: 1; transform: scale(0); }
+            50% { opacity: 0.7; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(2); display: none; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .esports-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px #00f3ff, 0 0 30px #ff00ff;
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #00f3ff, 0 0 20px #ff00ff; }
+            50% { text-shadow: 0 0 20px #00f3ff, 0 0 40px #ff00ff; }
+            100% { text-shadow: 0 0 10px #00f3ff, 0 0 20px #ff00ff; }
+        }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00f3ff;
+            box-shadow: 0 0 20px #00f3ff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 15px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+
+        .content-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px #ff00ff, 0 0 50px #00f3ff;
+        }
+
+        .content-box h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 10px;
+            color: #00f3ff;
+        }
+
+        .content-box p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #fff;
+        }
+
+        .esports-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 15px #ff00ff;
+            margin: 20px auto;
+            max-width: 90%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .welcome-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00f3ff, 0 0 40px #ff00ff;
+        }
+
+        .welcome-box p {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            color: #fff;
+            text-shadow: 0 0 5px #00f3ff;
+        }
+
+        .club-logo {
+            width: 100%;
+            max-width: 200px;
+            aspect-ratio: 1/1;
+            margin: 20px auto;
+            border: 3px solid #00f3ff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #00f3ff;
+            transition: transform 0.3s ease;
+        }
+
+        .club-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .gif-section {
+            margin: 30px auto;
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .gif-section img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 15px #ff00ff;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .esports-title {
+                font-size: clamp(1.8rem, 5vw, 3rem);
+            }
+
+            .content-box {
+                min-width: 200px;
+                padding: 15px;
+            }
+
+            .welcome-box {
+                padding: 15px;
+            }
+
+            .gif-section {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            .esports-title {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+                margin-bottom: 20px;
+            }
+
+            .content-box {
+                min-width: 100%;
+                margin: 10px;
+                padding: 10px;
+            }
+
+            .content-box h2 {
+                font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            }
+
+            .content-box p {
+                font-size: clamp(0.9rem, 2vw, 1rem);
+            }
+
+            .welcome-box {
+                padding: 10px;
+            }
+
+            .welcome-box p {
+                font-size: clamp(0.9rem, 2vw, 1.1rem);
+            }
+
+            .club-logo {
+                max-width: 150px;
+            }
+
+            .gif-section {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="transition-overlay"></div>
+    <div class="container">
+        <h1 class="esports-title">Welcome to the eSports Club!!</h1>
+        <div class="welcome-box">
+            <p>Welcome to the Presidency University eSports Club! Join us as we kick off an electrifying journey into the world of competitive gaming. Get ready to showcase your skills, connect with passionate gamers, and make your mark in the eSports universe!</p>
+        </div>
+        <img src="PUESIC logo.png" alt="Presidency University eSports Club Logo" class="club-logo">
+        <div class="gif-section">
+            <img src="Untitled design.gif" alt="eSports Animation" loop>
+        </div>
+    </div>
+</body>
+</html>
